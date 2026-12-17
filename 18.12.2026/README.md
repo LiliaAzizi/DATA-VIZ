@@ -1,141 +1,158 @@
 # Une même donnée, plusieurs interprétations : le CO₂ de la France et de ses voisins
 
-Exercice de Data Visualization. Données : [Our World in Data, CO₂ data](https://github.com/owid/co2-data). Grille de lecture : les [25 règles GoldenViz](https://goldenviz.org/fr/).
+**Application interactive :** [Accéder à l'application Streamlit](https://data-viz-dnkztcrfchxeyalwoy5j4q.streamlit.app/)
 
-## Problématique et thèse
+**Dépôt GitHub :** [Consulter le projet](https://github.com/LiliaAzizi/DATA-VIZ/tree/main/18.12.2026)
 
-> Quels pays contribuent le plus aux émissions de CO₂, et comment notre interprétation change-t-elle selon les indicateurs et les représentations graphiques utilisés ?
+## 1. Présentation du sujet
 
-Ma thèse : **un graphique peut être exact point par point et pourtant fabriquer une conclusion.** Pour le montrer, je ne compare pas les géants (Chine, États-Unis, Inde) : je me place à l'échelle de la France et de dix pays européens voisins, où les écarts sont plus fins et donc plus faciles à manipuler sans que personne ne s'en aperçoive.
+Un graphique permet de représenter des données et de faire ressortir certaines informations. Cependant, selon l'indicateur choisi, la période étudiée ou la manière de représenter les valeurs, l'interprétation peut être différente.
 
-**[À COMPLÉTER : en deux ou trois phrases, pourquoi vous avez voulu vous placer du point de vue de la France (votre expérience, ce qui vous a surpris, ce qui vous semble mal compris dans le débat public).]**
+Dans ce projet, nous avons choisi d'étudier les émissions de CO₂ de la France et de neuf autres pays européens : l'Allemagne, le Royaume-Uni, l'Italie, l'Espagne, la Belgique, les Pays-Bas, la Suisse, la Pologne et la Suède.
 
-### En bref
+L'objectif est de comprendre comment le choix des indicateurs et des représentations graphiques peut modifier notre perception des émissions de CO₂.
 
-| Question posée aux données | Réponse |
+**Problématique :** Quels pays contribuent le plus aux émissions de CO₂, et comment notre interprétation change-t-elle selon les indicateurs et les représentations graphiques utilisés ?
+
+## 2. Présentation des données
+
+Les données utilisées proviennent de la base *Our World in Data*, disponible sur GitHub : [OWID CO₂ Data](https://github.com/owid/co2-data).
+
+Le fichier contient 56 269 lignes et 79 colonnes, avec des données allant de 1750 à 2025.
+
+Pour notre étude, nous avons retenu les dix pays sélectionnés et écarté les lignes correspondant aux agrégats, afin de travailler uniquement sur les pays identifiés par leur code ISO.
+
+Deux indicateurs principaux sont utilisés :
+
+- **Les émissions territoriales (`co2`)** : elles correspondent aux émissions produites directement sur le territoire d'un pays.
+- **Les émissions liées à la consommation (`consumption_co2`)** : elles prennent également en compte les émissions générées à l'étranger pour produire les biens et services consommés dans le pays.
+
+La comparaison entre les émissions territoriales et celles liées à la consommation est réalisée sur l'année 2022, car les données de consommation sont disponibles uniquement sur une période plus limitée, de 1990 à 2024, et pour un nombre plus restreint de pays.
+
+Le périmètre de l'étude concerne le CO₂ issu des énergies fossiles et des activités industrielles. Les autres gaz à effet de serre et les émissions liées à l'utilisation des sols ne sont pas inclus.
+
+## 3. Première observation : le choix de l'année de référence
+
+Le choix de l'année de départ influence directement les résultats d'une comparaison.
+
+En prenant 1990 comme année de référence, la France se classe troisième parmi les dix pays étudiés en matière de baisse des émissions territoriales, avec une diminution d'environ 35 %.
+
+En revanche, lorsque l'on prend 2005 comme référence, elle passe à la quatrième place, avec une baisse d'environ 39 %.
+
+D'autres pays changent également de position. L'Espagne, par exemple, passe de la dernière place depuis 1990 à la deuxième place depuis 2005. L'Allemagne passe quant à elle de la deuxième à la sixième place.
+
+Cela montre que le classement dépend en partie de la période choisie. Un pays peut sembler avoir de meilleurs résultats qu'un autre simplement parce que l'on ne commence pas la comparaison à la même date.
+
+![Comparaison des résultats selon l'année de référence](figures/01_manip_annee_de_base.png)
+
+## 4. Deuxième observation : l'influence de l'échelle et de la période
+
+La manière de représenter l'axe vertical peut également modifier la perception d'une évolution.
+
+Nous avons comparé trois représentations de l'évolution des émissions françaises :
+
+- Une première représentation sur la période 2019-2025, avec un axe vertical tronqué.
+- Une deuxième représentation sur la même période, mais avec un axe qui commence à zéro.
+- Une troisième représentation sur une période plus longue, de 1990 à 2025.
+
+Sur le premier graphique, la baisse semble particulièrement importante. L'axe tronqué accentue visuellement les variations et donne l'impression d'une chute très rapide.
+
+Sur le deuxième graphique, avec un axe qui commence à zéro, la diminution paraît moins spectaculaire. Elle reste réelle, mais son ampleur est davantage remise en perspective.
+
+Enfin, le troisième graphique permet de prendre du recul. On observe une période relativement stable jusqu'au milieu des années 2000, suivie d'une baisse progressive des émissions.
+
+On remarque également une diminution importante en 2020, liée notamment à la crise sanitaire. Cette baisse ponctuelle ne doit pas être interprétée comme une tendance durable à elle seule.
+
+La France enregistre une baisse d'environ 19 % entre 2019 et 2025, contre environ 35 % depuis 1990. Ces deux résultats sont corrects, mais ils ne racontent pas la même évolution.
+
+![Influence de l'axe et de la période sur la lecture du graphique](figures/02_manip_axe_fenetre.png)
+
+## 5. Troisième observation : émissions territoriales et émissions liées à la consommation
+
+Comparer les émissions territoriales et celles liées à la consommation permet d'avoir une vision différente de la contribution d'un pays aux émissions de CO₂.
+
+En 2022, la France émet environ 4,4 tonnes de CO₂ par habitant selon l'indicateur territorial, contre 6,6 tonnes selon l'indicateur lié à la consommation. Cela représente un écart d'environ 48 %.
+
+Cette différence s'explique notamment par le fait que l'indicateur lié à la consommation prend en compte les émissions produites à l'étranger pour fabriquer les biens et services consommés en France.
+
+On retrouve une tendance similaire pour le Royaume-Uni et l'Allemagne.
+
+La situation est différente pour la Pologne : ses émissions territoriales atteignent environ 8,2 tonnes par habitant, contre 7,8 tonnes pour les émissions liées à la consommation.
+
+Le choix de l'indicateur peut donc modifier la comparaison entre les pays. Se limiter aux émissions territoriales ne permet pas de prendre en compte toutes les émissions associées à la consommation d'un pays.
+
+![Comparaison entre les émissions territoriales et celles liées à la consommation](figures/03_manip_indicateur.png)
+
+## 6. Amélioration des visualisations avec GoldenViz
+
+Après avoir observé les différences d'interprétation, nous avons repris les graphiques en nous appuyant sur plusieurs recommandations du référentiel [GoldenViz](https://goldenviz.org/fr/).
+
+L'objectif était de rendre les visualisations plus faciles à lire et de limiter les risques de mauvaise interprétation.
+
+Voici les principales règles appliquées :
+
+| Règle GoldenViz | Amélioration apportée |
 |---|---|
-| La France est-elle un « bon élève » depuis 1990 ? | Troisième sur dix (−35 %). |
-| … et depuis 2005 ? | Quatrième (−39 %). L'Espagne passe de la dernière à la deuxième place. |
-| Ses émissions « s'effondrent-elles » ? | −19 % entre 2019 et 2025 si l'on regarde six ans avec un axe tronqué, −35 % depuis 1990 si l'on prend le recul. |
-| La France est-elle sobre par habitant ? | 4,4 t sur son territoire, 6,6 t en consommation (2022). |
+| Règle 1 – Donner un titre clair | Les titres précisent le sujet et l'information représentée. |
+| Règle 2 – Étiqueter les axes | Les axes indiquent clairement les variables utilisées. |
+| Règle 3 – Indiquer les unités | Les unités sont précisées pour faciliter la lecture des valeurs. |
+| Règle 5 – Ajouter du contexte | Des annotations permettent de mieux comprendre certaines évolutions. |
+| Règle 10 – Éviter les éléments inutiles | Les éléments décoratifs qui n'apportent pas d'information ont été limités. |
+| Règle 11 – Limiter le nombre de catégories | Le nombre de pays représentés est maîtrisé pour éviter de surcharger les graphiques. |
+| Règle 12 – Trier les barres | Les pays sont classés pour faciliter les comparaisons. |
+| Règle 14 – Adapter la précision | Le nombre de décimales est limité pour rendre les résultats plus lisibles. |
+| Règle 17 – Choisir une échelle adaptée | Les axes sont choisis pour représenter les écarts sans exagérer les variations. |
+| Règle 18 – Choisir le bon type de graphique | Le type de graphique est adapté à l'information à comparer. |
+| Règle 24 – Garder des couleurs cohérentes | Les couleurs utilisées permettent de repérer plus facilement les pays et les indicateurs. |
 
-## 1. Données et préparation
+### 6.1 Comparaison avec les graphiques corrigés
 
-- `owid_co2.csv` : 56 269 lignes, 79 colonnes, de 1750 à 2025.
-- **Les agrégats sont exclus.** Le fichier mélange pays et regroupements (`World`, `Europe`, `OECD (GCP)`…). Je ne garde que les lignes avec un code ISO.
-- **Territoire ou consommation.** `co2` compte ce qui est émis *sur* le territoire. `consumption_co2` compte ce que *consomment* les habitants, y compris les produits importés. Cette seconde série n'existe que de 1990 à 2024 et pour environ 120 pays ; c'est pourquoi la comparaison porte sur 2022.
-- Périmètre : CO₂ fossile et industriel, hors usage des sols et hors autres gaz à effet de serre.
-- Pays étudiés : France, Allemagne, Royaume-Uni, Italie, Espagne, Belgique, Pays-Bas, Suisse, Pologne, Suède.
+Les graphiques corrigés permettent de mieux comparer les pays et de limiter les effets visuels liés aux choix de représentation.
 
-## 2. Trois manipulations, une même donnée
+Le premier graphique reprend la comparaison des années de référence. Il permet de visualiser plus clairement les changements de classement selon la période choisie.
 
-### 2.1 L'année de base décide du « bon élève »
+![Graphique corrigé sur les années de référence](figures/04_corrige_annees_de_base.png)
 
-![Année de base](figures/01_manip_annee_de_base.png)
+Le deuxième graphique compare les émissions territoriales et celles liées à la consommation. Il met en évidence les différences entre les deux indicateurs, sans les confondre.
 
-Le panneau de gauche prend 1990 comme référence, celui de droite 2005. Chaque barre est exacte, mais :
+![Graphique corrigé sur les émissions territoriales et celles liées à la consommation](figures/05_corrige_territoire_vs_consommation.png)
 
-- l'Espagne est dernière depuis 1990 (−7 %) et deuxième depuis 2005 (−43 %) ;
-- l'Allemagne est deuxième depuis 1990 (−46 %) et sixième depuis 2005 (−34 %) ;
-- la France reste dans le groupe de tête dans les deux cas (3ᵉ puis 4ᵉ), ce qui est un résultat plus solide que les deux précédents.
+## 7. Application interactive
 
-Rien dans ces graphiques ne dit pourquoi une base serait meilleure qu'une autre. 1990 est la référence usuelle du protocole de Kyoto, 2005 celle de certains objectifs européens plus récents (notamment sur le marché du carbone) : choisir l'une ou l'autre revient à choisir le récit.
+Pour aller plus loin, nous avons développé une application interactive avec Streamlit. Elle permet de modifier les paramètres d'une visualisation et d'observer comment ces changements influencent l'interprétation des données.
 
-### 2.2 L'axe et la fenêtre
+L'utilisateur peut notamment choisir :
 
-![Axe et fenêtre](figures/02_manip_axe_fenetre.png)
+- Les pays à comparer.
+- Le type d'émissions : territoriales ou liées à la consommation.
+- Les valeurs totales ou les émissions par habitant.
+- La période étudiée.
+- Les valeurs brutes ou un indice en base 100.
+- L'année de référence.
+- Le type d'axe : à partir de zéro ou tronqué.
+- Une échelle linéaire ou logarithmique.
 
-Les trois panneaux montrent la même série française.
+L'application propose également une phrase de synthèse intitulée « Ce que ce graphique fait dire », qui résume les principales évolutions observées.
 
-- **A** (2019–2025, axe tronqué) donne l'impression d'une chute libre.
-- **B** (même période, axe depuis zéro) montre une baisse réelle, mais modérée.
-- **C** (1990–2025) montre ce qui se passe vraiment : un plateau jusqu'au milieu des années 2000, puis une décroissance.
+Un audit d'intégrité accompagne les graphiques. Il signale certains choix pouvant influencer la lecture, par exemple un axe tronqué, une période trop courte, une échelle logarithmique, un nombre trop important de courbes ou des données de consommation incomplètes.
 
-Dans le panneau A, 2020 paraît être un effondrement (environ −11 % par rapport à 2019) suivi d'un rebond : c'est la crise sanitaire, un événement ponctuel qui n'a rien d'une tendance.
+Un test complémentaire permet de comparer les classements obtenus avec plusieurs années de référence : 1990, 2000, 2005, 2010 et 2015. Une alerte est affichée lorsqu'un pays change de trois places ou plus.
 
-### 2.3 L'indicateur : territoire ou consommation
+Cet audit repose sur des règles simples définies pour le projet. Il sert à attirer l'attention sur certains risques, mais ne remplace pas l'analyse critique de la personne qui consulte le graphique.
 
-![Indicateur](figures/03_manip_indicateur.png)
+## 8. Conclusion
 
-Sur son sol, la France émet 4,4 t de CO₂ par habitant en 2022 ; en consommation, 6,6 t, soit environ 48 % de plus. Le Royaume-Uni et l'Allemagne suivent la même logique. La Pologne fait le contraire : elle émet un peu plus qu'elle ne consomme (8,2 t contre 7,8 t).
+Ce projet montre qu'une même base de données peut conduire à des interprétations différentes selon la manière dont elle est exploitée et représentée.
 
-Le même pays est donc « vertueux » ou non selon la question que l'on pose : *qu'est-ce qui est émis chez nous ?* ou *qu'est-ce que nous consommons ?*
+Le choix de l'année de référence peut modifier le classement des pays. L'échelle utilisée peut accentuer ou atténuer visuellement une baisse. Enfin, le choix entre les émissions territoriales et celles liées à la consommation donne une vision différente de la contribution d'un pays aux émissions de CO₂.
 
-## 3. Versions corrigées
+Il est donc important de ne pas se limiter à la lecture d'un graphique. Il faut également s'intéresser à la période étudiée, aux indicateurs utilisés, aux unités et aux choix de représentation.
 
-### 3.1 Les deux années de base sur un seul graphique
+L'objectif n'est pas seulement de produire un graphique exact, mais aussi de s'assurer qu'il transmet une information compréhensible et qu'il ne conduit pas à une conclusion trompeuse.
 
-![Années de base corrigé](figures/04_corrige_annees_de_base.png)
+## Sources
 
-Au lieu de choisir une base, on montre les deux et on laisse voir l'écart. Plus le trait gris est long, plus le résultat dépend du choix : 35 points d'écart pour l'Espagne, 12 pour l'Allemagne, 3 pour la France.
-
-### 3.2 Territoire et consommation côte à côte
-
-![Territoire vs consommation](figures/05_corrige_territoire_vs_consommation.png)
-
-La plupart des pays européens consomment plus qu'ils n'émettent chez eux. Deux cas ressortent : la Belgique (+10,0 t) et la Suisse (+10,5 t). Ces écarts sont très supérieurs aux autres, ce qui peut tenir à des effets de commerce et de logistique propres à de petites économies très ouvertes. Je les signale sans les expliquer : le jeu de données ne permet pas de trancher.
-
-### 3.3 Règles GoldenViz appliquées
-
-| N° | Règle | Où et comment |
-|---|---|---|
-| 1 | Titre clair | Chaque titre énonce le message (« le classement change avec l'année de base ») plutôt qu'un simple sujet. |
-| 2 | Étiquettes d'axes | Chaque axe nomme sa grandeur : « Variation des émissions de CO₂ (%) », « t CO₂ par habitant ». |
-| 3 | Unités et échelle | Mt, t par habitant et % sont indiqués ; l'échelle est linéaire partout dans les figures. |
-| 5 | Contexte d'annotation | Figure 3.1 : la flèche sur l'Espagne donne les deux valeurs qui font basculer le message. |
-| 10 | Éviter le chartjunk | Pas de grille ni de cadre superflus ; l'axe est retiré quand les valeurs sont écrites. |
-| 11 | Trop de catégories | Dix pays maximum, une seule courbe mise en avant par figure. |
-| 12 | Trier les barres | Barres triées en 2.1 ; points triés en 3.1 et 3.2. |
-| 14 | Précision décimale | Une décimale au plus, virgule française. |
-| 17 | Échelle appropriée | Axe depuis zéro dans 2.2 B et C et dans 2.3 ; l'axe tronqué n'apparaît que dans le panneau A, présenté comme contre-exemple. |
-| 18 | Type de graphique | Courbes pour une évolution, barres pour comparer, *dumbbell* pour comparer deux valeurs du même pays. |
-| 24 | Cohérence des couleurs | France en bleu partout ; orange pour la consommation, gris foncé pour le territoire (figures 2.3 et 3.2) ; l'Espagne en violet dans la figure 2.1. |
-
-Les règles 4, 6, 7, 8, 9, 13, 15, 16, 19 à 23 et 25 n'ont pas été mobilisées ici. La règle 6 (incertitude) aurait sa place : le fichier ne fournit aucun intervalle, ce que je signale dans les limites.
-
-## 4. L'application Streamlit : manipuler le message
-
-`app.py` permet de refaire soi-même les manipulations ci-dessus.
-
-```bash
-pip install -r requirements.txt
-streamlit run app.py
-```
-
-- **Réglages** : pays, indicateur (territoire ou consommation, total ou par habitant), période, valeurs brutes ou indice base 100, année de base, axe depuis zéro ou tronqué, échelle linéaire ou logarithmique.
-- **« Ce que ce graphique fait dire »** : résume en une phrase qui baisse le plus et qui baisse le moins pour le réglage choisi.
-- **Audit d'intégrité** : avertit quand un réglage peut tromper (axe tronqué, fenêtre de moins de dix ans, échelle logarithmique, trop de courbes, données de consommation partielles).
-- **Test de l'année de base** : calcule le rang de chaque pays pour plusieurs bases (1990, 2000, 2005, 2010, 2015) et signale quand un pays change d'au moins trois places.
-
-L'audit repose sur des règles simples que j'ai fixées moi-même ; il ne remplace pas le regard critique du lecteur.
-
-## 5. Limites de cette analyse
-
-- **Un seul gaz.** Le CO₂ seul laisse de côté le méthane, le protoxyde d'azote et l'usage des sols.
-- **Pas d'incertitude.** Aucun intervalle n'est fourni dans le fichier ; les valeurs récentes peuvent être révisées.
-- **Consommation partielle.** Données seulement de 1990 à 2024 et pour une partie des pays.
-- **Causes non testées.** Que l'Allemagne perde des places selon la base peut tenir à son histoire économique des années 1990 ; c'est une hypothèse, que je n'ai pas vérifiée avec ces données.
-- **Échantillon choisi.** Dix pays européens : les conclusions ne se généralisent pas au reste du monde.
-
-**[À COMPLÉTER : votre conclusion personnelle. Qu'est-ce que cet exercice a changé dans votre manière de lire un graphique dans la presse ? Un exemple vu récemment ?]**
-
-## Structure du dépôt
-
-```
-├── README.md
-├── analysis.py          # figures (matplotlib)
-├── app.py               # application Streamlit
-├── requirements.txt
-├── owid_co2.csv         # données OWID
-└── figures/
-    ├── 01_manip_annee_de_base.png
-    ├── 02_manip_axe_fenetre.png
-    ├── 03_manip_indicateur.png
-    ├── 04_corrige_annees_de_base.png
-    ├── 05_corrige_territoire_vs_consommation.png
-    └── chiffres_cles.csv
-```
-
-Reproduire les figures : `python analysis.py`.
-
-Sources : Our World in Data d'après le Global Carbon Project (CC BY 4.0) ; Wajdi Ben Saad, *Les 25 règles d'or de la visualisation de données*, [goldenviz.org](https://goldenviz.org/fr/).
+- [Our World in Data – CO₂ and Greenhouse Gas Emissions](https://github.com/owid/co2-data)
+- [GoldenViz – Référentiel de bonnes pratiques en datavisualisation](https://goldenviz.org/fr/)
+- [Application interactive – Streamlit](https://data-viz-dnkztcrfchxeyalwoy5j4q.streamlit.app/)
+- [Dépôt GitHub du projet](https://github.com/LiliaAzizi/DATA-VIZ/tree/main/18.12.2026)
