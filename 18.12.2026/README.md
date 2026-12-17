@@ -1,4 +1,4 @@
-# Une même donnée, plusieurs interprétations : le CO₂ de la France et de ses voisins
+# Une même donnée, plusieurs interprétations : le CO₂ de la France et de ses voisins européens
 
 **Application interactive :** [Accéder à l'application Streamlit](https://data-viz-dnkztcrfchxeyalwoy5j4q.streamlit.app/)
 
@@ -20,14 +20,14 @@ Les données utilisées proviennent de la base *Our World in Data*, disponible s
 
 Le fichier contient 56 269 lignes et 79 colonnes, avec des données allant de 1750 à 2025.
 
-Pour notre étude, nous avons retenu les dix pays sélectionnés et écarté les lignes correspondant aux agrégats, afin de travailler uniquement sur les pays identifiés par leur code ISO.
+Pour notre étude, nous avons retenu dix pays et écarté les lignes correspondant aux agrégats, afin de travailler uniquement sur les pays identifiés par leur code ISO.
 
 Deux indicateurs principaux sont utilisés :
 
 - **Les émissions territoriales (`co2`)** : elles correspondent aux émissions produites directement sur le territoire d'un pays.
 - **Les émissions liées à la consommation (`consumption_co2`)** : elles prennent également en compte les émissions générées à l'étranger pour produire les biens et services consommés dans le pays.
 
-La comparaison entre les émissions territoriales et celles liées à la consommation est réalisée sur l'année 2022, car les données de consommation sont disponibles uniquement sur une période plus limitée, de 1990 à 2024, et pour un nombre plus restreint de pays.
+La comparaison entre les émissions territoriales et celles liées à la consommation est réalisée sur l'année 2022. Cette année a été retenue car les données de consommation sont disponibles sur une période plus limitée que les données territoriales.
 
 Le périmètre de l'étude concerne le CO₂ issu des énergies fossiles et des activités industrielles. Les autres gaz à effet de serre et les émissions liées à l'utilisation des sols ne sont pas inclus.
 
@@ -35,11 +35,13 @@ Le périmètre de l'étude concerne le CO₂ issu des énergies fossiles et des 
 
 Le choix de l'année de départ influence directement les résultats d'une comparaison.
 
-En prenant 1990 comme année de référence, la France se classe troisième parmi les dix pays étudiés en matière de baisse des émissions territoriales, avec une diminution d'environ 35 %.
+En prenant 1990 comme année de référence, la France se classe troisième parmi les dix pays étudiés en matière de baisse des émissions territoriales, avec une diminution de 35,48 % entre 1990 et 2025.
 
-En revanche, lorsque l'on prend 2005 comme référence, elle passe à la quatrième place, avec une baisse d'environ 39 %.
+En prenant 2005 comme référence, elle passe à la quatrième place, avec une baisse de 38,76 %.
 
-D'autres pays changent également de position. L'Espagne, par exemple, passe de la dernière place depuis 1990 à la deuxième place depuis 2005. L'Allemagne passe quant à elle de la deuxième à la sixième place.
+D'autres pays changent également de position. L'Espagne, par exemple, passe de la dernière place depuis 1990, avec une baisse de seulement 7,42 %, à la deuxième place depuis 2005, avec une diminution de 42,72 %.
+
+L'Allemagne passe quant à elle de la deuxième place depuis 1990 (-45,63 %) à la sixième place depuis 2005 (-33,85 %).
 
 Cela montre que le classement dépend en partie de la période choisie. Un pays peut sembler avoir de meilleurs résultats qu'un autre simplement parce que l'on ne commence pas la comparaison à la même date.
 
@@ -59,11 +61,11 @@ Sur le premier graphique, la baisse semble particulièrement importante. L'axe t
 
 Sur le deuxième graphique, avec un axe qui commence à zéro, la diminution paraît moins spectaculaire. Elle reste réelle, mais son ampleur est davantage remise en perspective.
 
-Enfin, le troisième graphique permet de prendre du recul. On observe une période relativement stable jusqu'au milieu des années 2000, suivie d'une baisse progressive des émissions.
+Enfin, le troisième graphique permet de prendre du recul. On observe une évolution plus longue, avec une période de hausse et de fluctuations avant une baisse progressive des émissions.
 
-On remarque également une diminution importante en 2020, liée notamment à la crise sanitaire. Cette baisse ponctuelle ne doit pas être interprétée comme une tendance durable à elle seule.
+On remarque également une baisse en 2020, dans le contexte de la crise sanitaire. Cet événement doit être replacé dans l'évolution générale plutôt que considéré isolément.
 
-La France enregistre une baisse d'environ 19 % entre 2019 et 2025, contre environ 35 % depuis 1990. Ces deux résultats sont corrects, mais ils ne racontent pas la même évolution.
+Les trois graphiques utilisent les mêmes données, mais leur présentation ne donne pas la même impression au lecteur. Cela montre l'importance du choix de l'échelle et de la période étudiée.
 
 ![Influence de l'axe et de la période sur la lecture du graphique](figures/02_manip_axe_fenetre.png)
 
@@ -71,13 +73,16 @@ La France enregistre une baisse d'environ 19 % entre 2019 et 2025, contre enviro
 
 Comparer les émissions territoriales et celles liées à la consommation permet d'avoir une vision différente de la contribution d'un pays aux émissions de CO₂.
 
-En 2022, la France émet environ 4,4 tonnes de CO₂ par habitant selon l'indicateur territorial, contre 6,6 tonnes selon l'indicateur lié à la consommation. Cela représente un écart d'environ 48 %.
+En 2022, la France émet environ 4,45 tonnes de CO₂ par habitant selon l'indicateur territorial, contre 6,57 tonnes selon l'indicateur lié à la consommation. Cela représente un écart d'environ 48 %.
 
 Cette différence s'explique notamment par le fait que l'indicateur lié à la consommation prend en compte les émissions produites à l'étranger pour fabriquer les biens et services consommés en France.
 
-On retrouve une tendance similaire pour le Royaume-Uni et l'Allemagne.
+On retrouve une tendance similaire pour le Royaume-Uni et l'Allemagne :
 
-La situation est différente pour la Pologne : ses émissions territoriales atteignent environ 8,2 tonnes par habitant, contre 7,8 tonnes pour les émissions liées à la consommation.
+- Royaume-Uni : 4,55 tonnes par habitant sur le territoire contre 7,33 tonnes selon la consommation.
+- Allemagne : 7,97 tonnes par habitant sur le territoire contre 9,98 tonnes selon la consommation.
+
+La situation est différente pour la Pologne : ses émissions territoriales atteignent 8,20 tonnes par habitant, contre 7,80 tonnes pour les émissions liées à la consommation.
 
 Le choix de l'indicateur peut donc modifier la comparaison entre les pays. Se limiter aux émissions territoriales ne permet pas de prendre en compte toutes les émissions associées à la consommation d'un pays.
 
@@ -109,11 +114,13 @@ Voici les principales règles appliquées :
 
 Les graphiques corrigés permettent de mieux comparer les pays et de limiter les effets visuels liés aux choix de représentation.
 
-Le premier graphique reprend la comparaison des années de référence. Il permet de visualiser plus clairement les changements de classement selon la période choisie.
+Le premier graphique reprend la comparaison des années de référence. Il présente les deux périodes sur une même visualisation, ce qui permet de mieux observer les changements de classement.
 
 ![Graphique corrigé sur les années de référence](figures/04_corrige_annees_de_base.png)
 
-Le deuxième graphique compare les émissions territoriales et celles liées à la consommation. Il met en évidence les différences entre les deux indicateurs, sans les confondre.
+Le deuxième graphique compare les émissions territoriales et celles liées à la consommation pour les pays disposant des données nécessaires. Il met en évidence les écarts entre les deux indicateurs.
+
+On observe notamment des écarts importants pour la Belgique (+10,05 tonnes par habitant) et la Suisse (+10,48 tonnes par habitant). Ces différences montrent que les émissions associées à la consommation peuvent être nettement supérieures aux émissions produites directement sur le territoire. Les données permettent de constater ces écarts, mais ne suffisent pas à elles seules à en expliquer les causes.
 
 ![Graphique corrigé sur les émissions territoriales et celles liées à la consommation](figures/05_corrige_territoire_vs_consommation.png)
 
